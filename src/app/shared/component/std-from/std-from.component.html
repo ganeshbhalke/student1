@@ -1,0 +1,55 @@
+
+<div class="card p-5 mb-5">
+    <form #stdform="ngForm"  (ngSubmit)="onSubmit()">
+        <label for="name"><b>FullName*</b></label>
+    <input
+    required
+    type="text"
+    name="name"
+    class="form-control mb-2"
+    ngModel
+    #name="ngModel"
+    >
+      <label for="email"><b>Email*</b></label>
+    <input
+    required
+    type="email"
+    name="email"
+    class="form-control mb-2"
+    ngModel
+    #email="ngModel"
+    >
+      <label for="course"><b>Course*</b></label>
+    <input
+    required
+    name="course"
+    type="course"
+    class="form-control mb-2"
+    ngModel
+    #course="ngModel"
+    >
+      <label for="price"><b>Price*</b></label>
+    <input
+    required
+    name="price"
+    type="number"
+    class="form-control mb-2"
+    ngModel
+    #price="ngModel"
+    >
+    <button [disabled]="stdform.invalid"
+
+     *ngIf="!isInEditMode"
+     type="submit" 
+     mat-raised-button 
+     color="primary"
+     class="w-100"
+     >Add Student</button>
+      <button 
+     mat-raised-button 
+     color="warn"
+     *ngIf="isInEditMode"
+     (click)="onUpdate()"
+     >Update Student</button>
+    </form>
+</div>

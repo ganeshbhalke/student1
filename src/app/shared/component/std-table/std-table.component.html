@@ -1,0 +1,42 @@
+
+
+<div class="row">
+    <div class="table-responsive">
+        <div class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th>SR</th>
+                    <th>FullName</th>
+                    <th>Email</th>
+                    <th>Course</th>
+                    <th>Price</th>
+                    <th>Edit</th>
+                    <th>Remove</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let std of stdArr;let i=index">
+                    <td>{{i + 1}}</td>
+                    <td>{{std.name}}</td>
+                    <td>{{std.email}}</td>
+                    <td>{{std.course}}</td>
+                    <td>{{std.price}}</td>
+                    <td>
+                        <button
+                        (click)="onEdit(std)"
+                        mat-mini-fab color="primary">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                    </td>
+                    <td>
+                         <button 
+                         (click)="onRemove(std)"
+                         mat-mini-fab color="warn">
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </div>
+    </div>
+</div>
